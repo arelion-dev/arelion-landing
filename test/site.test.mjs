@@ -41,6 +41,9 @@ test("the home links the four landing pages, the guides index and several guides
   assert.ok(home.includes(`href="/guides/"`), "the home does not link the guides index")
   const linked = guides.filter(g => g.path.startsWith("/guides/") && home.includes(`href="${g.path}"`))
   assert.ok(linked.length >= 3, `the home links ${linked.length} guides`)
+  // Google still had not crawled the Arabic PDF guide 43 days after launch
+  // (Search Console, 19/11): the home link is how it gets found.
+  assert.ok(home.includes(`href="/guides/arabic-pdf-to-text/"`), "the home does not link the Arabic PDF guide")
 })
 
 test("guides and case studies carry their own date in the sitemap; pages with no date of their own carry none", { skip }, () => {
