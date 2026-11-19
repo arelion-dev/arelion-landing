@@ -57,7 +57,7 @@ How to engage: read the case studies at https://arelion.dev/case-studies/ for pr
 - [Surya OCR on Arabic: tested on 100 pages](https://arelion.dev/guides/surya-ocr-arabic/)
 - [PaddleOCR on Arabic scans: blank pages and the fix](https://arelion.dev/guides/paddleocr-arabic/)
 - [Gemini OCR on Arabic: 1.9% of characters wrong on real pages](https://arelion.dev/guides/gemini-ocr-arabic/)
-- [Arabic chatbot: 5 AI models tested on Emirati Arabic](https://arelion.dev/guides/arabic-chatbot/)
+- [Arabic Chatbot for UAE Business: 5 AI Models Tested (2026)](https://arelion.dev/guides/arabic-chatbot/)
 - [App development in Abu Dhabi: mobile apps, software and AI](https://arelion.dev/software-development-abu-dhabi/)
 
 ## Case studies

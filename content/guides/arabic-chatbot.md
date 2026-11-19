@@ -1,5 +1,5 @@
 ---
-title: "Arabic chatbot: 5 AI models tested on Emirati Arabic"
+title: "Arabic Chatbot for UAE Business: 5 AI Models Tested (2026)"
 description: "Which AI model to put behind an Arabic chatbot for UAE customers: I tested 5 on 40 Emirati dialect questions, the best got 35. How to test a vendor's bot."
 path: "/guides/arabic-chatbot/"
 date: "2026-10-10"
