@@ -44,6 +44,9 @@ test("the home links the four landing pages, the guides index and several guides
   // Google still had not crawled the Arabic PDF guide 43 days after launch
   // (Search Console, 19/11): the home link is how it gets found.
   assert.ok(home.includes(`href="/guides/arabic-pdf-to-text/"`), "the home does not link the Arabic PDF guide")
+  // The Arabic chatbot guide targets the biggest search of the site (5,400 a
+  // month in the UAE, Keyword Planner 19/11) and was linked from 6 pages of 42.
+  assert.ok(home.includes(`href="/guides/arabic-chatbot/"`), "the home does not link the Arabic chatbot guide")
 })
 
 test("guides and case studies carry their own date in the sitemap; pages with no date of their own carry none", { skip }, () => {

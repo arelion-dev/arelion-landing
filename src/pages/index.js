@@ -68,6 +68,7 @@ const HOME_GUIDES = [
   "/guides/choose-ai-company-uae/",
   "/guides/difc-data-protection-ai/",
   "/guides/arabic-pdf-to-text/",
+  "/guides/arabic-chatbot/",
 ]
 
 const SocialLinks = ({ social }) => {
