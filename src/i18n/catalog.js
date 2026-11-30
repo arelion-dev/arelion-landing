@@ -94,6 +94,9 @@ const catalog = {
         after: ", ARELION's security site.",
       },
     },
+    services: {
+      title: "Services in Dubai and across the UAE",
+    },
     guides: {
       homeTitle: "Guides",
       homeSub: "Answers to the questions I get before a project.",
@@ -226,6 +229,9 @@ const catalog = {
         label: "securityaudit.ae",
         after: ", le site sécurité d'ARELION.",
       },
+    },
+    services: {
+      title: "Services à Dubaï et dans tous les Émirats",
     },
     guides: {
       homeTitle: "Guides",

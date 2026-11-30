@@ -13,6 +13,8 @@ import Highlighted from "../components/highlighted"
 import MobileRail from "../components/mobile-rail"
 import CompanyIcon from "../components/company-icon"
 import { PERSON } from "../data/person"
+import { ADDRESS } from "../data/address"
+import HOME_SERVICES from "../data/home-services"
 
 const CALENDAR_URL = "https://calendar.app.google/APH548vGrkmUiyqUA"
 
@@ -118,7 +120,7 @@ const SocialLinks = ({ social }) => {
 const IndexPage = ({ data }) => {
   const social = data.site.siteMetadata?.social
   const avatar = data.avatar?.childImageSharp?.gatsbyImageData
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
 
   const byName = name => t("testi.items").find(item => item.name === name)
   const desktopTestimonials = DESKTOP_TESTIMONIAL_NAMES.map(byName).filter(Boolean)
@@ -296,6 +298,23 @@ const IndexPage = ({ data }) => {
         </p>
       </section>
 
+      {/* The pages that sell, linked from the home with what each one answers
+          (2026-11-30: the home linked 4 of them, the sites on page 1 for
+          "ai consultant dubai" link 12 to 58). */}
+      <section className="services-section">
+        <h2 className="services-title">{t("services.title")}</h2>
+        <ul className="services-list">
+          {HOME_SERVICES.map(s => (
+            <li key={s.to} className="services-item">
+              <Link to={s.to} className="services-link">
+                {s.label[lang]}
+              </Link>
+              <p className="services-desc">{s.desc[lang]}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="testi-section">
         <div className="testi-head">
           <h2 className="testi-title">{t("testi.title")}</h2>
@@ -421,8 +440,9 @@ const ORG_JSONLD = {
       founder: { "@id": "https://arelion.dev/#antonin" },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Dubai",
-        addressCountry: "AE",
+        streetAddress: `${ADDRESS.street}, ${ADDRESS.area}`,
+        addressLocality: ADDRESS.city,
+        addressCountry: ADDRESS.countryCode,
       },
       // Typed places with a Wikipedia sameAs, so search engines resolve each city without guessing.
       areaServed: [

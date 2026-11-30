@@ -14,9 +14,9 @@ const CompanyIcon = ({ name, className = "" }) => {
   const initial =
     (name || "").replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "?"
   return (
-    <span className={`co-icon co-icon--mono ${className}`} aria-hidden="true">
-      {initial}
-    </span>
+    // The letter is drawn by CSS (::before), so it is not part of the text of
+    // the heading or label around the icon ("Pprivately.ai" before 2026-11-30).
+    <span className={`co-icon co-icon--mono ${className}`} data-initial={initial} aria-hidden="true" />
   )
 }
 

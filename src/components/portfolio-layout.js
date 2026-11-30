@@ -8,6 +8,7 @@ import WhatsAppIcon from "./whatsapp-icon"
 import LanguageSwitcher from "./language-switcher"
 import { useI18n } from "../i18n"
 import { FOOTER_SERVICES } from "../data/footer-services"
+import { ADDRESS, ADDRESS_LINE } from "../data/address"
 
 const AVATAR_IMG_STYLE = { borderRadius: "50%" }
 
@@ -117,9 +118,9 @@ const PortfolioLayout = ({ avatar, children }) => {
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
         </nav>
-        <span className="portfolio-footer-legal">
-          &copy; {new Date().getFullYear()} ARELION FZCO
-        </span>
+        <address className="portfolio-footer-legal">
+          &copy; {new Date().getFullYear()} {ADDRESS.legalName}, {ADDRESS_LINE}
+        </address>
       </footer>
     </div>
   )

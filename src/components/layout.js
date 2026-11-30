@@ -3,6 +3,7 @@ import { Link } from "gatsby"
 import useDomainTitle from "../hooks/use-domain-title"
 import { trackLead, LEAD_METHOD } from "../hooks/use-track-event"
 import { FOOTER_SERVICES } from "../data/footer-services"
+import { ADDRESS, ADDRESS_LINE } from "../data/address"
 
 const Layout = ({ children }) => {
   const displayTitle = useDomainTitle()
@@ -42,7 +43,9 @@ const Layout = ({ children }) => {
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
         </nav>
-        &copy; {new Date().getFullYear()} ARELION FZCO
+        <address className="footer-address">
+          &copy; {new Date().getFullYear()} {ADDRESS.legalName}, {ADDRESS_LINE}
+        </address>
       </footer>
     </div>
   )

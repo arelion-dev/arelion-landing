@@ -840,6 +840,59 @@ a:focus {
   color: var(--color-text);
 }
 
+/* Services: the pages that sell, each with one line on what it answers. */
+.services-section {
+  width: 100%;
+  max-width: 1240px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 var(--spacing-6) var(--spacing-10);
+}
+
+.services-title {
+  font-family: var(--font-heading);
+  font-weight: var(--fontWeight-extrabold);
+  font-size: var(--fontSize-5);
+  letter-spacing: -0.02em;
+  color: var(--color-heading-black);
+  margin: 0 0 var(--spacing-6);
+}
+
+.services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.services-item {
+  margin: 0;
+  padding: var(--spacing-4) var(--spacing-5);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.services-link {
+  font-family: var(--font-heading);
+  font-weight: var(--fontWeight-bold);
+  font-size: var(--fontSize-2);
+}
+
+.services-desc {
+  margin: var(--spacing-2) 0 0;
+  font-size: var(--fontSize-1);
+  line-height: var(--lineHeight-relaxed);
+  color: var(--color-text);
+}
+
+/* The registered address under the footer links. */
+.footer-address,
+.portfolio-footer-legal {
+  font-style: normal;
+}
+
 /* Testimonials */
 
 .testi-section {
@@ -1148,6 +1201,10 @@ a:focus {
   font-weight: 700;
   line-height: 1;
   text-transform: none;
+}
+
+.co-icon--mono::before {
+  content: attr(data-initial);
 }
 
 .company-name {
