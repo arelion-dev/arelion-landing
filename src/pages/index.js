@@ -69,7 +69,6 @@ const HOME_GUIDES = [
   "/guides/chatgpt-business-vs-private-ai-uae/",
   "/guides/choose-ai-company-uae/",
   "/guides/difc-data-protection-ai/",
-  "/guides/arabic-pdf-to-text/",
   "/guides/arabic-chatbot/",
 ]
 

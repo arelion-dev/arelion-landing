@@ -66,11 +66,15 @@ test("llms.txt lists every guide under its current title", () => {
   }
 })
 
-// The search this guide targets is "arabic pdf to word" (Search Console audit, 2026-10-07).
-test("the Arabic PDF guide says Arabic PDF to Word in its title and description", () => {
-  const g = guides.find(g => g.path === "/guides/arabic-pdf-to-text/")
-  assert.match(g.data.title, /^Arabic PDF to Word\b/)
-  assert.match(g.data.description, /Arabic PDF to Word\b/)
+// The search of the Arabic PDF guide is "arabic pdf to word" (Search Console audit,
+// 2026-10-07). Google never crawled that guide; on 2026-11-30 it became a section
+// of the OCR guide, and its old address a redirect page.
+test("the Arabic PDF guide is a section of the OCR guide, its old address a redirect", () => {
+  assert.ok(!guides.some(g => g.path === "/guides/arabic-pdf-to-text/"), "the Arabic PDF guide is still a page")
+  const ocr = guides.find(g => g.path === "/arabic-ocr/")
+  assert.ok(ocr.raw.includes("\n## Arabic PDF to Word or text: why copy-paste fails\n"), "the OCR guide has no Arabic PDF section")
+  const moved = require("../src/data/moved-pages.js").find(m => m.from === "/guides/arabic-pdf-to-text/")
+  assert.equal(moved && moved.to, "https://arelion.dev/arabic-ocr/")
 })
 
 test("guides do not name a client", () => {
@@ -148,7 +152,7 @@ test("internal links in guides point to built pages", { skip: !built && "no buil
 // not link the guide on photos at all.
 const TEXT_LINKS = [
   ["difc-data-protection-ai.md", "legal assistant", "/legal-ai-uae/"],
-  ["arabic-ocr.md", "return many Arabic ligatures reversed", "/guides/arabic-pdf-to-text/"],
+  ["arabic-ocr.md", "return many Arabic ligatures reversed", "#arabic-pdf"],
   ["arabic-ocr.md", "6 photos of one page and 4 photos of an open book", "/guides/image-to-arabic-text/"],
 ]
 test("guides link the pages their text talks about, on the words that name them", { skip: !built && "no build in public/" }, () => {
@@ -252,9 +256,8 @@ test("the OCR pages no longer advise Gemini 3.5 Flash and explain the watermark 
   const ocrGuide = read("content/guides/arabic-ocr.md")
   assert.match(ocrGuide, /Google retired Gemini 3\.5 Flash on 8 October 2026/)
   assert.match(ocrGuide, /That page carries a watermark that the transcription leaves out/)
-  const pdfGuide = read("content/guides/arabic-pdf-to-text.md")
-  assert.doesNotMatch(pdfGuide, /Gemini 3\.5 Flash if the pages may go to Google/)
-  assert.match(pdfGuide, /Gemini 3\.8 Flash if the pages may go to Google/)
+  assert.doesNotMatch(ocrGuide, /Gemini 3\.5 Flash if the pages may go to Google/)
+  assert.match(ocrGuide, /Gemini 3\.8 Flash if the pages may go to Google/)
   assert.doesNotMatch(read("src/tools/ocr-picker.js"), /for about 1\.8 cents/)
   // Missed on 2026-10-10: the image guide still named 3.5 Flash best, at 1.8 cents a page.
   const imageGuide = read("content/guides/image-to-arabic-text.md")

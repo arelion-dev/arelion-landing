@@ -33,12 +33,13 @@ const section = (body, heading) => {
 const figures = text => text.match(/\$?\d+(?:[.,]\d+)*%?/g) || []
 
 const OCR_GUIDE = guide("arabic-ocr.md")
-const PDF_GUIDE = guide("arabic-pdf-to-text.md")
 const AUTOMATION_GUIDE = guide("ai-automation-uae.md")
 const DIFC_GUIDE = guide("difc-data-protection-ai.md")
 const OCR_RULES = prose(section(OCR_GUIDE.content, "Which Arabic OCR to use"))
 const OCR_LIMITS = prose(section(OCR_GUIDE.content, "What this test does not cover"))
-const PDF_TEXT = prose(PDF_GUIDE.content)
+// The Arabic PDF guide joined the OCR guide as a section on 2026-11-30.
+const PDF_SECTION = "Arabic PDF to Word or text: why copy-paste fails"
+const PDF_TEXT = prose(section(OCR_GUIDE.content, PDF_SECTION))
 const AUTOMATION_RULES = prose(section(AUTOMATION_GUIDE.content, "What to automate first"))
 const DIFC_CASES = prose(section(DIFC_GUIDE.content, "Which parts concern your firm"))
 
@@ -97,10 +98,11 @@ test("every OCR answer shows its guide line word for word", () => {
     assert.equal(`- ${result.avoid.lead} ${result.avoid.text}`, bullet(OCR_RULES, result.avoid.lead), at)
     assert.ok(OCR_RULES.includes(`\n${result.check} `), `${at}: the closing advice changed`)
     if (result.pdf) {
-      assert.ok(PDF_GUIDE.content.includes(`\n## ${result.pdf.label}\n`), `${at}: "${result.pdf.label}" is not a section of the PDF guide`)
-      for (const sentence of result.pdf.text) assert.ok(PDF_TEXT.includes(sentence), `${at}: the PDF guide no longer says "${sentence}"`)
-      assert.equal(result.pdf.link.label, PDF_GUIDE.data.title)
-      assert.equal(result.pdf.link.to, PDF_GUIDE.data.path)
+      assert.ok(OCR_GUIDE.content.includes(`\n### ${result.pdf.label}\n`), `${at}: "${result.pdf.label}" is not a part of the PDF section`)
+      for (const sentence of result.pdf.text) assert.ok(PDF_TEXT.includes(sentence), `${at}: the PDF section no longer says "${sentence}"`)
+      assert.equal(result.pdf.link.label, PDF_SECTION)
+      assert.equal(result.pdf.link.to, `${OCR_GUIDE.data.path}#arabic-pdf`)
+      assert.ok(OCR_GUIDE.content.includes(`<a id="arabic-pdf"></a>\n\n## ${PDF_SECTION}\n`), `${at}: the PDF section lost its anchor`)
     }
   }
 })

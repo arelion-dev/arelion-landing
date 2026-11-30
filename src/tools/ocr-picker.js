@@ -82,15 +82,16 @@ const HANDWRITING = {
   ],
 }
 
-// From the Arabic PDF guide (content/guides/arabic-pdf-to-text.md): a PDF that
-// carries its own text still reads better as an image.
+// From the Arabic PDF section of the OCR guide (content/guides/arabic-ocr.md,
+// merged from its own guide on 2026-11-30): a PDF that carries its own text
+// still reads better as an image.
 const PDF = {
   label: "OCR the rendered page instead",
   text: [
     "On these Arabic PDFs, OCR of the rendered page beat every text extractor I tested.",
     "The best one, pdfplumber with its right-to-left option, still got 7.6% of the characters wrong on the Dubai law and missed a quarter of its words.",
   ],
-  link: { to: "/guides/arabic-pdf-to-text/", label: "Arabic PDF to Word or text: why copy-paste fails" },
+  link: { to: "/arabic-ocr/#arabic-pdf", label: "Arabic PDF to Word or text: why copy-paste fails" },
 }
 
 // Shown under every answer, handwriting included.

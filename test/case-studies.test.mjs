@@ -45,8 +45,9 @@ test("every offer reuses an existing kicker colour", () => {
 // Security offer that filed them (src/data/moved-pages.js lists their old paths).
 test("no case study and no offer is left for security: the six studies are on securityaudit.ae", () => {
   assert.ok(!OFFER_NAMES.has("Security"), "the Security offer is still listed")
-  assert.equal(MOVED.length, 6)
-  for (const { from, to } of MOVED) {
+  const studies = MOVED.filter(m => m.from.startsWith("/case-studies/"))
+  assert.equal(studies.length, 6)
+  for (const { from, to } of studies) {
     assert.ok(!CASE_STUDIES.some(cs => `/case-studies/${cs.slug}/` === from), `${from} is still a case study`)
     assert.equal(to, `https://securityaudit.ae${from}`, from)
   }

@@ -159,7 +159,7 @@ test("the OCR picker answers from the guide, by mouse and by keyboard, and sends
     assert.ok(pdfMac.includes(shown), `missing: ${shown}`)
   }
   const pdfLink = result.getByRole("link", { name: "Arabic PDF to Word or text: why copy-paste fails" })
-  assert.equal(await pdfLink.getAttribute("href"), "/guides/arabic-pdf-to-text/")
+  assert.equal(await pdfLink.getAttribute("href"), "/arabic-ocr/#arabic-pdf")
   assert.deepEqual(await events(page, "tool"), [{ event_category: "ocr_picker", event_label: "pdf_mac" }])
 
   // A changed answer clears the result until the next submit.

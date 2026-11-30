@@ -41,9 +41,9 @@ test("the home links the four landing pages, the guides index and several guides
   assert.ok(home.includes(`href="/guides/"`), "the home does not link the guides index")
   const linked = guides.filter(g => g.path.startsWith("/guides/") && home.includes(`href="${g.path}"`))
   assert.ok(linked.length >= 3, `the home links ${linked.length} guides`)
-  // Google still had not crawled the Arabic PDF guide 43 days after launch
-  // (Search Console, 19/11): the home link is how it gets found.
-  assert.ok(home.includes(`href="/guides/arabic-pdf-to-text/"`), "the home does not link the Arabic PDF guide")
+  // The Arabic PDF guide is a section of the OCR guide since 2026-11-30: the
+  // home links no redirect page.
+  for (const { from } of require("../src/data/moved-pages.js")) assert.ok(!home.includes(`href="${from}"`), `the home links the redirect page ${from}`)
   // The Arabic chatbot guide targets the biggest search of the site (5,400 a
   // month in the UAE, Keyword Planner 19/11) and was linked from 6 pages of 42.
   assert.ok(home.includes(`href="/guides/arabic-chatbot/"`), "the home does not link the Arabic chatbot guide")
@@ -366,9 +366,11 @@ test("every link to securityaudit.ae opens a new tab and keeps arelion.dev as th
 // Asked on 2026-10-31: the six security studies moved to securityaudit.ae.
 // GitHub Pages cannot answer a 301, so each old path is a page with a canonical
 // link and an instant meta refresh to the new address, which Google treats as
-// a permanent redirect.
-test("each old path of a security study is a redirect page to securityaudit.ae, with no analytics", { skip }, () => {
-  assert.equal(MOVED.length, 6)
+// a permanent redirect. The Arabic PDF guide joined the OCR guide the same way
+// on 2026-11-30.
+test("each moved path is a redirect page to its new address, with no analytics", { skip }, () => {
+  assert.equal(MOVED.filter(m => m.to.startsWith("https://securityaudit.ae/")).length, 6)
+  assert.ok(MOVED.some(m => m.from === "/guides/arabic-pdf-to-text/" && m.to === "https://arelion.dev/arabic-ocr/"), "the Arabic PDF guide is not a redirect")
   for (const { from, to } of MOVED) {
     const file = join(PUBLIC, from, "index.html")
     assert.ok(existsSync(file), `${from}: no redirect page`)

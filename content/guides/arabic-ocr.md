@@ -3,7 +3,7 @@ title: "Arabic OCR in the UAE: 14 engines, Gemini first on scans"
 description: "I tested 14 Arabic OCR engines and AI models on UAE law PDFs, scanned books and phone photos. Gemini got 1.9% of characters wrong, Tesseract 1 in 5."
 path: "/arabic-ocr/"
 date: "2026-10-07"
-updated: "2026-10-27"
+updated: "2026-11-30"
 kicker: "Arabic OCR"
 legalDisclaimer: false
 related: ["ocr-benchmark", "document-intelligence-at-scale"]
@@ -17,6 +17,12 @@ faq:
     a: "On a Mac, yes. VisionKit's ImageAnalyzer, the API behind Live Text, lists Arabic on macOS 26.5, and it came second on my real pages. Apple's iOS feature page does not list Arabic for Live Text (checked in October 2026), and I did not test an iPhone."
   - q: "Can OCR read handwritten Arabic?"
     a: "I did not test handwriting: every page in this benchmark is printed. I found no public set of handwritten Arabic pages with a transcription and a license that allows publishing results, so I cannot give you a number."
+  - q: "Why does Arabic text come out reversed when I copy it from a PDF?"
+    a: "A PDF stores glyphs at positions on the page, left to right, and a ligature such as لا is often one glyph mapped to two letters. The extractor has to rebuild the reading order. Many tools reverse the letters, or the two letters inside each ligature, so الأمر comes out as األمر."
+  - q: "How do I convert a scanned Arabic PDF to text?"
+    a: "Render each page to an image at 300 dpi (pdftoppm -r 300 does it) and run an OCR engine that reads Arabic well. In my tests that was Apple's text recognition on a Mac, Surya, or Gemini 3.8 Flash if the pages may go to Google. Tesseract, which many free PDF tools use, got far more characters wrong."
+  - q: "Is it better to extract the text layer or to OCR an Arabic PDF?"
+    a: "On the two UAE law PDFs I tested, OCR of the rendered pages was better than every text extractor. The best extractor, pdfplumber with its right-to-left option, got 7.6% of characters wrong on the Dubai law, and pypdf, which found the most words, got 10.7% wrong. Apple's OCR got 0.2% wrong at 300 dpi."
 ---
 
 One printed line from an Arabic Wikipedia page, scanned at 300 dpi: a list of Asian countries with a dot between the names. Surya returned it exactly. Tesseract, the engine inside many free OCR tools, turned the dots into Arabic zeros.
@@ -30,7 +36,7 @@ I ran 7 OCR engines on 152 Arabic page images: pages from two UAE laws, the same
 
 ## The test pages: UAE laws, scanned books and phone photos
 
-**UAE laws, from the official PDFs.** Eight pages of Dubai Law No. (7) of 2025 on contracting activities, a Word export in Times New Roman with harakat on many words. Eight pages of Federal Decree-Law No. (33) of 2021 on labour relations, the Ministry of Human Resources and Emiratisation booklet, laid out in InDesign. I rendered each page at 300 and at 150 dpi: 32 images. The ground truth is the text the PDF itself carries, which I had to rebuild glyph by glyph: the usual extractors (pdftotext, PyMuPDF) [return many Arabic ligatures reversed](/guides/arabic-pdf-to-text/), so <bdi lang="ar">الأمر</bdi> comes out as <bdi lang="ar">األمر</bdi>.
+**UAE laws, from the official PDFs.** Eight pages of Dubai Law No. (7) of 2025 on contracting activities, a Word export in Times New Roman with harakat on many words. Eight pages of Federal Decree-Law No. (33) of 2021 on labour relations, the Ministry of Human Resources and Emiratisation booklet, laid out in InDesign. I rendered each page at 300 and at 150 dpi: 32 images. The ground truth is the text the PDF itself carries, which I had to rebuild glyph by glyph: the usual extractors (pdftotext, PyMuPDF) [return many Arabic ligatures reversed](#arabic-pdf), so <bdi lang="ar">الأمر</bdi> comes out as <bdi lang="ar">األمر</bdi>.
 
 ![The title of Dubai Law No. (7) of 2025 on contracting activities, rendered from the official PDF: قانون رقم (7) لسنة 2025 بشأن تنظيم مزاولة أنشطة المقاولات في إمارة دبي](./images/arabic-ocr/born-digital-dubai-law.png)
 _From the official PDF of Dubai Law No. (7) of 2025, rendered at 300 dpi._
@@ -164,6 +170,38 @@ Docling, the open-source document converter from IBM Research, runs an OCR engin
 It kept most of the words and lost their order. The first line of a page of the Dubai law, <bdi lang="ar">نصدر القانون التالي</bdi>, came out of Docling as <bdi lang="ar">القانون نصدر التالي</bdi>. It also dropped words: it found 72.8% of them, against 89.8% for EasyOCR alone. One setting differs between the two runs. Docling's EasyOCR backend drops every word read with a confidence under 0.5, and plain EasyOCR keeps them all. I did not test Docling with that threshold at zero.
 
 With Tesseract inside, Docling stayed close to Tesseract alone: 11.9% against 10.6% on the law pages. Docling read only 9 of the real pages, in a test run. There, with EasyOCR inside, it got 61.3% wrong, and EasyOCR alone 17.7%.
+
+<a id="arabic-pdf"></a>
+
+## Arabic PDF to Word or text: why copy-paste fails
+
+Copy a line out of the official PDF of Dubai Law No. (7) of 2025 and paste it. Depending on the tool, you get the right text, <bdi lang="ar">األمر</bdi> instead of <bdi lang="ar">الأمر</bdi>, or the whole line backwards. I measured seven common ways to pull the text out of the two law PDFs of this test, scored against the same rebuilt transcription:
+
+| Extractor | Dubai law | MOHRE booklet | Words found, Dubai law |
+|---|---|---|---|
+| pdfplumber 0.11, `char_dir_render="rtl"` | 7.6% | 10.4% | 73% |
+| pypdf 6.19 | 10.7% | n/a (no page clipping) | 96% |
+| pdftotext (poppler 26.04) | 15.0% | 21.2% | 70% |
+| PyMuPDF 1.28 | 16.6% | 18.5% | 84% |
+| pdftotext `-layout` | 18.7% | 17.4% | 70% |
+| pdfminer.six, default | 78.1% | n/a (no page clipping) | 9% |
+| pdfplumber 0.11, default | 78.8% | 76.2% | 9% |
+
+The numbers are character error rates. The damage comes in three kinds.
+
+- **The whole line backwards.** pdfminer.six and pdfplumber, with their default settings, return the characters in the order they sit on the page, from left to right: 9% of the words survive. pdfplumber's right-to-left option, `char_dir_render="rtl"`, brings it down to 7.6% on the Dubai law.
+- **Ligatures reversed.** pdftotext and PyMuPDF get the direction right but flip the two letters of many ligatures: in the MOHRE booklet, <bdi lang="ar">في</bdi> becomes <bdi lang="ar">يف</bdi>. I counted 55 of those on the eight Dubai pages and 112 on the MOHRE pages.
+- **Blocks out of order.** pypdf found 96% of the words of the Dubai law, but it put the page footer, the Official Gazette line, at the top.
+
+### OCR the rendered page instead
+
+On these Arabic PDFs, OCR of the rendered page beat every text extractor I tested. The best one, pdfplumber with its right-to-left option, still got 7.6% of the characters wrong on the Dubai law and missed a quarter of its words. On the same sixteen pages at 300 dpi, Apple Vision got 0.1% and 0.2% of characters wrong, Surya 1.7% and 0.4%, Tesseract 7.5% and 16.4%. Render the pages first:
+
+```bash
+pdftoppm -r 300 -png law.pdf page    # writes page-01.png, page-02.png, ...
+```
+
+A scanned PDF holds a picture of each page, so OCR is the only route there, and the engine matters more: see the tables above. To get a Word file, paste the OCR text into Word and set the paragraph direction to right to left. Rebuilding tables and columns is a separate job, and I did not test any converter that tries.
 
 ## How I scored it
 

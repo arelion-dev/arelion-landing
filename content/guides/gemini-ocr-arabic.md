@@ -166,7 +166,7 @@ The paid tier means an API key from a Google Cloud project with billing turned o
 
 - **When the pages may go to Google:** Gemini 3.8 Flash on a paid key, thinking set to low, the image first and a strict instruction.
 - **For names:** run a second engine on the same pages, Apple Vision on a Mac or Surya, and read the words where the two disagree. I have not measured how many errors this catches.
-- **For clean pages exported to PDF:** try the PDF's own text or Apple Vision first. Copying text out of an Arabic PDF has its own traps ([Arabic PDF to Word or text](/guides/arabic-pdf-to-text/)).
+- **For clean pages exported to PDF:** try the PDF's own text or Apple Vision first. Copying text out of an Arabic PDF has its own traps ([Arabic PDF to Word or text](/arabic-ocr/#arabic-pdf)).
 - **When the pages must stay on your machine:** Apple Live Text or [Surya](/guides/surya-ocr-arabic/).
 - **Every time Google changes the model:** run twenty of your own pages again, with a checked transcription. The model I tested first was replaced the day after my run.
 
